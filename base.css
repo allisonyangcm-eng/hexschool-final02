@@ -67,6 +67,14 @@
         );
 }
 
+.col-3{
+    --span: 3;
+    --gap-count:calc(var(--span)-1); /*計算gutter有幾個*/
+    width:calc(
+        (100% - var(--gutter) * (var(--column)-1)) / var(--column) * var(--span) + var(--gutter)* var(--gap-count)    
+        );
+}
+
 body{
     line-height: 1.5;
     letter-spacing: 0.02em;
@@ -227,6 +235,10 @@ textarea{
     margin-bottom: 24px;
 }
 
+.mb-12{
+    margin-bottom: 12px;
+}
+
 .mb-4{
     margin-bottom: 4px;
 }
@@ -292,6 +304,10 @@ textarea{
     padding: 12px;
 }
 
+.p-24{
+    padding: 24px;
+}
+
 .gap-24{
     gap: 24px;
 }
@@ -302,6 +318,10 @@ textarea{
 
 .gap-8{
     gap: 8px;
+}
+
+.gap-4{
+    gap: 4px;
 }
 
 .py-80{
@@ -329,12 +349,26 @@ textarea{
     font-size: 24px;
 }
 
+.text-28{
+    font-size: 28px;
+
+}
+
 .rounded-full{
     border-radius: 1000px;
 }
 
 .rounded-40{
     border-radius: 40px;
+}
+
+.rounded-circle{
+        border-radius: 50%;
+}
+
+/*icon不要被壓縮，作法一失敗*/ 
+.flex-shrink-0 {
+  flex-shrink: 0;
 }
 
 .btn-outline{
@@ -366,6 +400,33 @@ textarea{
 .relative{ /*因為zindex要有相對定位才能啟用*/
     position: relative;
 }
+
+.hero-img{
+    width: 100%;
+    object-fit: cover;
+}
+
+/*sevice設定*/
+.card-list .card {
+  min-width: 306px;
+}
+/*處理超出的X軸顯示-->要找一下在哪裡教的*/
+.overflow-x-auto {
+  overflow-x: auto;
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;          /* firefox隱藏捲軸不同瀏覽器的寫法嗎? */
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;                  /* Chrome / Safari 隱藏捲軸 */
+}
+
+/*作法二*//* 寬高比 1:1 → 強制iocn正方形 最後也沒用到*/
+.aspect-ratio {  
+    aspect-ratio:1/1;
+}   
+
 
 
 /*.sticky-top{
@@ -400,6 +461,7 @@ textarea{
     .label-md-sm{
         font-size: 14px;
         font-weight: 500;
+        line-height: 1.5;
     }
 
     .w-md-full{
@@ -441,8 +503,75 @@ textarea{
         font-weight: 500;
     }
 
+    .text-md-24{
+        font-size: 24px;
+    }
+
     .gap-md-32{
         gap:32px;
     }
-}
 
+    .gap-md-24{
+        gap:24px;
+    }
+
+    .gap-md-8{
+        gap:8px;
+    }
+
+
+    .flex-md-justify-end{
+        justify-content: end;
+    }
+
+    /*改順序圖片到前面用ORDER*/
+    .hero-img-col-md{  
+    order: -1;
+    }
+
+    .pb-md-24 {
+        padding-bottom: 24px;
+    }
+
+    .card-list .card {
+    min-width: 300px;
+  }
+
+    .p-md-12{
+    padding: 12px;
+    }
+
+    .mb-md-8{
+        margin-bottom: 8px;
+    }
+
+    .heading-mobile-xxxxs{
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .heading-mobile-sm{
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    .heading-mobile-xl{
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .px-mb-20{
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+
+    .py-mb-12{
+       padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+
+
+
+}
