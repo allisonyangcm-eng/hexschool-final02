@@ -75,6 +75,14 @@
         );
 }
 
+.col-4{
+    --span: 4;
+    --gap-count:calc(var(--span)-1); /*計算gutter有幾個*/
+    width:calc(
+        (100% - var(--gutter) * (var(--column)-1)) / var(--column) * var(--span) + var(--gutter)* var(--gap-count)    
+        );
+}
+
 body{
     line-height: 1.5;
     letter-spacing: 0.02em;
@@ -219,10 +227,6 @@ textarea{
     display: flex;
 }
 
-.d-block{
-    display: block;
-}
-
 .flex-wrap{
     flex-wrap: wrap;
 }
@@ -247,6 +251,10 @@ textarea{
     margin-bottom: 92px;
 }
 
+.mb-40{
+    margin-bottom: 40px;
+}
+
 .bg-primary-50{
     background-color: var(--color-primary-50);
 }
@@ -263,6 +271,10 @@ textarea{
     background-color: var(--color-neutral-0);
 }
 
+.bg-transparent{
+    background-color: transparent;
+}
+
 
 .py-12{
     padding-top: 12px;
@@ -277,6 +289,17 @@ textarea{
 .py-20{
     padding-top: 20px;
     padding-bottom: 20px;
+}
+
+/*專案長條圖示*/
+.py-28{
+    padding-top: 28px;
+    padding-bottom: 28px;
+}
+
+/*專案長條圖示*/
+.pl-28{
+    padding-left: 28px;
 }
 
 .px-32{
@@ -308,6 +331,10 @@ textarea{
     padding: 24px;
 }
 
+.pl-24{
+    padding-left: 24px;
+}
+
 .gap-24{
     gap: 24px;
 }
@@ -322,6 +349,14 @@ textarea{
 
 .gap-4{
     gap: 4px;
+}
+
+.p-40{
+    padding: 40px;
+}
+
+.p-8{
+    padding: 8px;
 }
 
 .py-80{
@@ -389,6 +424,10 @@ textarea{
     width: 100%;
 }
 
+.h-full{
+    height: 100%;
+}
+
 .flex-col{
     flex-direction: column;
 }
@@ -426,6 +465,84 @@ textarea{
 .aspect-ratio {  
     aspect-ratio:1/1;
 }   
+
+.subscriptions-img {
+  height: 100%;        /* 對應設計稿的 440 高度 */
+  object-fit: cover;
+}
+
+/*訂閱專區*/
+.subscriptions {
+  position: relative;
+  background-image: url(https://github.com/hexschool/2022-web-layout-training/blob/main/2026-web-camp/subscription_bg.png?raw=true);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+
+  &::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-dark-60a);
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+}
+
+.border-0 {
+  border: none;
+}
+
+.focus-outline-0 {
+  outline: 0;
+}
+.flex-1{
+    flex:1;
+}
+
+/*專案區域*/
+.project-card {
+  &:nth-of-type(1) {
+    background-image: url("https://github.com/hexschool/2022-web-layout-training/blob/main/2026-web-camp/project_1.png?raw=true");
+  }
+
+  &:nth-of-type(2) {
+    background-image: url("https://github.com/hexschool/2022-web-layout-training/blob/main/2026-web-camp/project_2.png?raw=true");
+  }
+
+  &:nth-of-type(3) {
+    background-image: url("https://github.com/hexschool/2022-web-layout-training/blob/main/2026-web-camp/project_3.png?raw=true");
+  }
+}
+
+.project-content {
+  max-width: 386px;
+}
+
+.bg-cover-center{
+    background-position:center ;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+/*專案的按鈕要做不一樣*/
+.btn-reset{
+  font-family: "Noto Sans", sans-serif;  /* 指定字體為了設定其他自體 */
+}
+
+.m-auto{
+    margin: auto;
+}
+
+.align-items-start{
+    align-items: start;
+}
+
+.justify-content-center{
+    justify-content: center;
+}
 
 
 
@@ -529,8 +646,16 @@ textarea{
     order: -1;
     }
 
+    .footer-connect-col-md{  
+    order: 3;
+    }
+
     .pb-md-24 {
         padding-bottom: 24px;
+    }
+
+    .mt-md-24 {
+        margin-top: 24px;
     }
 
     .card-list .card {
@@ -539,6 +664,10 @@ textarea{
 
     .p-md-12{
     padding: 12px;
+    }
+
+    .mb-md-24{
+        margin-bottom: 24px;
     }
 
     .mb-md-8{
@@ -566,10 +695,116 @@ textarea{
         padding-left: 20px;
     }
 
+    .py-md-40{
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
     .py-mb-12{
        padding-top: 12px;
         padding-bottom: 12px;
     }
+
+    .px-mb-12{
+    padding-left: 12px;
+    padding-right: 12px;
+    }   
+
+    .subscription-md-img {
+        height: auto;       /* 手機版自然高度 */
+    }
+
+    .project-card {
+    padding-top: 280px;
+
+        &:nth-of-type(1) {
+      background-image: url("https://github.com/hexschool/2022-web-layout-training/blob/main/2026-web-camp/mobile/project_1.png?raw=true");
+        }
+
+        &:nth-of-type(2) {
+      background-image: url("https://github.com/hexschool/2022-web-layout-training/blob/main/2026-web-camp/mobile/project_2.png?raw=true");
+        }
+
+        &:nth-of-type(3) {
+      background-image: url("https://github.com/hexschool/2022-web-layout-training/blob/main/2026-web-camp/mobile/project_3.png?raw=true");
+        }
+    }
+
+    .project-content {
+    max-width: none;
+    }
+
+    /*專案圖*/
+
+    .px-md-16{
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+    .px-md-12{
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+
+    .pb-md-16{
+        padding-bottom: 16px;
+    }
+
+    .p-md-24{
+        padding: 24px;
+    }
+
+    .paragraph-mobile-xs{
+        font-size: 13px;
+        font-weight: 500;    
+    }
+
+    .paragraph-mobile-sm{
+         font-size: 14px;
+        font-weight: 500;
+    }
+
+    .heading-mobile-xs{
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .label-mobile-sm{
+    font-size: 14px;
+    font-weight: 500;
+    }
+
+    .blog-card{
+    min-width: 260px;
+    }
+
+    .d-mb-block{
+        display: block;
+    }
+
+    .gap-md-0{
+        gap:0px
+    }
+
+    .gap-md-12{
+        gap:12px
+    }
+
+    .px-md-0{
+        padding:0px
+    }
+
+    .rounded-md-32{
+        border-radius: 32px;
+    }
+
+    /*手機板寬滿版-對抗container*/
+    .mx-md--12 {
+        margin-left: -12px;
+        margin-right: -12px;
+}
+
+
 
 
 
