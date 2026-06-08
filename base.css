@@ -561,6 +561,10 @@ textarea{
         display: none;
     }
 
+    .w-md-full{
+        width: full;
+    }
+
     /*選單開啟*/
     .nav-list.active {
         display: flex;
